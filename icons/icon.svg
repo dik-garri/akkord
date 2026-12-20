@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="0" fill="#128a9b"/>
+  <g fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round">
+    <path d="M156 150h200M156 214h200M156 278h200M156 342h200"/>
+    <path d="M156 150v192M222 150v192M290 150v192M356 150v192"/>
+  </g>
+  <rect x="148" y="128" width="216" height="24" rx="6" fill="#ffffff"/>
+  <circle cx="222" cy="246" r="24" fill="#ffd36b"/>
+  <circle cx="290" cy="182" r="24" fill="#ffd36b"/>
+  <circle cx="356" cy="310" r="24" fill="#ffd36b"/>
+  <text x="256" y="430" text-anchor="middle" font-family="-apple-system, Helvetica, Arial, sans-serif" font-size="64" font-weight="800" fill="#ffffff">Am</text>
+</svg>
