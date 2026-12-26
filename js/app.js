@@ -250,6 +250,7 @@
     openSheet.hidden = true;
     $('backdrop').hidden = true;
     if (openSheet.id === 'mediaSheet') $('audio').pause();
+    if (openSheet.id === 'tunerSheet') Tuner.stop();
     openSheet = null;
   }
   $('backdrop').onclick = close;
@@ -395,6 +396,13 @@
     open('mediaSheet');
   };
 
+  // ---------- Тюнер ----------
+  function openTuner() {
+    open('tunerSheet');
+    Tuner.start(S.instrument);
+  }
+  $('tunerBtn').onclick = openTuner;
+
   // ---------- Не гасить экран ----------
   let lock = null;
   async function wake() {
@@ -451,6 +459,7 @@
     else if (e.key === 'ArrowLeft') step(-1);
     else if (/^\d$/.test(e.key)) openPad(e.key);
     else if (e.key === '/') { e.preventDefault(); $('tocBtn').click(); }
+    else if (e.key === 't' || e.key === 'е') openTuner();
     else if (e.key === '+' || e.key === '=') setFs(S.fs + 2);
     else if (e.key === '-') setFs(S.fs - 2);
   });

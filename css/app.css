@@ -11,6 +11,7 @@
   --grid: #34424f;
   --dot: #17a2b4;
   --card-border: #d3e4e6;
+  --ok: #16965a;
   --shadow: 0 6px 24px rgba(20, 30, 40, .14);
   --fs: 18px;
   --safe-b: env(safe-area-inset-bottom, 0px);
@@ -30,6 +31,7 @@
   --grid: #9aa7b2;
   --dot: #3bbccc;
   --card-border: #2c3a40;
+  --ok: #46cf8c;
   --shadow: 0 6px 24px rgba(0, 0, 0, .5);
   color-scheme: dark;
 }
@@ -94,6 +96,7 @@ svg { display: block; }
 .tr-label { min-width: 64px; height: 26px; padding: 0 4px; font-size: 12px; color: var(--muted); border-inline: 1px solid var(--line); font-variant-numeric: tabular-nums; }
 .tr-label.changed { color: var(--accent); font-weight: 700; }
 .icon-btn { flex: none; width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; color: var(--accent); }
+.icon-btn.quiet { color: var(--muted); }
 .icon-btn svg, .toolbar svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------- Схемы аккордов ---------- */
@@ -304,4 +307,78 @@ body.focus .top, body.focus .toolbar { display: none; }
 @media (min-width: 700px) {
   .title-box h1 { font-size: 19px; }
   .content { padding: 20px 28px 32px; }
+}
+
+/* ---------- Тюнер ---------- */
+.tuner { padding: 4px 18px 16px; }
+.tn-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 10px 0 0; }
+.tn-head h4 { margin: 0; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.seg.two { grid-template-columns: repeat(2, 1fr); min-width: 188px; }
+.seg.two button { height: 32px; font-size: 13px; }
+
+.tn-dial { text-align: center; padding: 14px 0 0; }
+.tn-note {
+  height: 78px;
+  font-size: 72px; font-weight: 800; line-height: 1; letter-spacing: -.02em;
+  transition: color .15s, opacity .2s;
+}
+.tn-note sub { font-size: 20px; font-weight: 700; color: var(--muted); vertical-align: baseline; margin-left: 2px; }
+.tn-scale { position: relative; height: 44px; margin: 10px 6px 0; }
+.tn-scale .t { position: absolute; bottom: 10px; width: 2px; height: 9px; margin-left: -1px; border-radius: 1px; background: var(--line); }
+.tn-scale .t.big { height: 15px; background: var(--muted); opacity: .6; }
+.tn-scale .t.mid { height: 26px; background: var(--text); }
+.tn-zone {
+  position: absolute; left: 45%; width: 10%; top: 2px; bottom: 6px; border-radius: 8px;
+  background: color-mix(in srgb, var(--ok) 13%, transparent);
+  transition: background .2s;
+}
+.tn-needle {
+  position: absolute; left: 50%; top: 0; bottom: 8px; width: 4px; margin-left: -2px; border-radius: 2px;
+  background: var(--accent);
+  transition: left .12s linear, background .15s, opacity .25s;
+}
+.tn-needle::after {
+  content: ""; position: absolute; left: 50%; bottom: -6px;
+  width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: inherit;
+}
+.tn-read { display: flex; justify-content: center; gap: 14px; min-height: 18px; margin-top: 6px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tn-msg { margin: 6px 0 0; min-height: 22px; font-size: 15px; font-weight: 600; }
+.tn-mic { margin-top: 8px; padding: 8px 16px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); font-size: 14px; font-weight: 600; }
+
+.tn-dial[data-state="idle"] .tn-note { color: var(--muted); opacity: .45; }
+.tn-dial[data-state="idle"] .tn-needle { opacity: .2; }
+.tn-dial[data-state="idle"] .tn-msg { color: var(--muted); font-weight: 500; }
+.tn-dial[data-state="ok"] .tn-note,
+.tn-dial[data-state="ok"] .tn-msg { color: var(--ok); }
+.tn-dial[data-state="ok"] .tn-needle { background: var(--ok); }
+.tn-dial[data-state="ok"] .tn-zone { background: color-mix(in srgb, var(--ok) 26%, transparent); }
+
+.tn-strings { display: flex; justify-content: center; gap: 8px; margin: 18px 0 0; }
+.tn-strings button {
+  position: relative;
+  flex: 1; max-width: 58px; height: 60px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  transition: background .15s, color .15s, box-shadow .15s, transform .1s;
+}
+.tn-strings b { font-size: 20px; font-weight: 800; line-height: 1.1; }
+.tn-strings small { font-size: 10px; color: var(--muted); }
+.tn-strings button:active { transform: scale(.94); }
+.tn-strings button.on { color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
+.tn-strings button.ok { background: var(--ok); color: var(--bg); }
+.tn-strings button.ok small { color: inherit; opacity: .75; }
+.tn-strings button.ring::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  animation: ring 1s ease-out 3;
+}
+@keyframes ring {
+  from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); }
+  to { box-shadow: 0 0 0 12px transparent; }
+}
+.tn-hint { margin: 10px 0 0; text-align: center; font-size: 12px; color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  .tn-needle { transition: none; }
+  .tn-strings button.ring::after { animation: none; }
 }

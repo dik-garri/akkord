@@ -1,7 +1,7 @@
 // Офлайн-кэш: при изменении файлов увеличить VERSION
-const VERSION = 'akkord-v1';
+const VERSION = 'akkord-v2';
 const ASSETS = [
-  './', 'index.html', 'css/app.css', 'js/app.js', 'js/chords.js',
+  './', 'index.html', 'css/app.css', 'js/app.js', 'js/chords.js', 'js/tuner.js',
   'data/songs.js', 'data/chord-shapes.js', 'manifest.webmanifest',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
 ];
